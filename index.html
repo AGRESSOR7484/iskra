@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'; style-src 'sha256-cHo1ws+X2lLrPfzYs0UO8x96LBpojX6lo8fzbEyrPvY='; script-src 'sha256-l09XLLbXZj7EgZjjYyP5wBMGqaNsDV4DVqpdaIrEmhg='">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Iskra Launcher. Independent Windows launcher for Minecraft Java Edition. Open your library offline with a nickname. Microsoft verification is required to play.">
+  <title>Iskra Launcher · Искра</title>
+  <link rel="icon" href="./assets/icon-dd26a39b93435e10.png">
+  <style>* {
+  box-sizing: border-box;
+}
+:root {
+  --page: #101427;
+  --night: #1b2037;
+  --line: #374464;
+  --white: #f7f8ff;
+  --soft: #c2cde5;
+  --aqua: #5af5e0;
+  --gold: #ffd15b;
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', Tahoma, sans-serif;
+  color: var(--white);
+  background: var(--page);
+  scroll-behavior: smooth;
+}
+body,
+h1,
+h2,
+h3,
+p,
+figure,
+ol {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+button,
+a,
+summary {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 5px;
+}
+svg:not(.wordmark) {
+  display: inline-block;
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.wrap {
+  width: min(84%, 1260px);
+  margin-inline: auto;
+}
+.skip {
+  position: fixed;
+  left: 12px;
+  top: 10px;
+  padding: 14px;
+  background: var(--page);
+  z-index: 10;
+  transform: translateY(-180%);
+}
+.skip:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.skip:focus {
+  transform: none;
+}
+.top {
+  background: #10152a;
+  border-bottom: 1px solid #2d3c5c;
+}
+.top .wrap,
+.brand,
+nav,
+.languages,
+.platform,
+.scene-picker,
+.hero-actions,
+.plain,
+.pixel-button,
+.sections button,
+footer .wrap {
+  display: flex;
+  align-items: center;
+}
+.top .wrap {
+  height: 76px;
+  gap: clamp(24px, 4.3vw, 80px);
+}
+.brand {
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 770;
+  letter-spacing: -0.7px;
+  white-space: nowrap;
+}
+.brand img {
+  image-rendering: pixelated;
+}
+nav {
+  gap: clamp(24px, 3.1vw, 62px);
+  margin-left: auto;
+  color: #d5dff3;
+  font-weight: 570;
+}
+nav a,
+.plain,
+.languages button {
+  padding-block: 12px;
+}
+nav a:hover,
+.plain:hover,
+footer a:hover {
+  color: var(--aqua);
+}
+.languages {
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--soft);
+}
+.languages button {
+  min-width: 42px;
+  border-radius: 7px;
+}
+.languages button[aria-pressed='true'] {
+  background: #293554;
+  color: var(--aqua);
+}
+.languages button:hover {
+  color: white;
+}
+.hero {
+  isolation: isolate;
+  position: relative;
+  background: #101b38;
+}
+.scenery,
+.scenery img,
+.hero:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.scenery img {
+  object-fit: cover;
+  object-position: 76% 52%;
+}
+.scenery img.portal {
+  object-position: 85% center;
+}
+.scenery img.valley {
+  object-position: 82% 68%;
+}
+.hero:after {
+  content: '';
+  background:
+    linear-gradient(90deg, #080f2be8 0, #0c1430d9 29%, #10153275 48%, transparent 68%),
+    linear-gradient(0deg, var(--page) 0, #10142795 8%, transparent 27%);
+}
+.landscape {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(555px, 44vw, 755px);
+  padding: 80px 0 106px;
+}
+.pitch {
+  width: min(48%, 548px);
+}
+.platform {
+  gap: 10px;
+  color: #e2ecff;
+  font-weight: 600;
+  font-size: 15px;
+}
+.platform svg {
+  color: var(--aqua);
+}
+.platform i {
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  margin: 0 3px;
+}
+h1 {
+  font-size: clamp(54px, 7.3vw, 115px);
+  font-weight: 850;
+  letter-spacing: -0.065em;
+  line-height: 1;
+  margin: 24px 0 26px;
+}
+.wordmark {
+  display: block;
+  width: min(100%, 478px);
+  height: auto;
+  fill: var(--white);
+  filter: drop-shadow(0 6px 0 #432e76);
+}
+h1:has(.wordmark) span {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.pitch p {
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.54;
+  color: #f4f8ff;
+  max-width: 47ch;
+  text-wrap: pretty;
+  text-shadow: 0 1px 3px #0b153c;
+}
+.pitch .hero-modes {
+  font-size: clamp(19px, 1.58vw, 25px);
+  font-weight: 680;
+  line-height: 1.35;
+  margin-bottom: 13px;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.hero-modes strong {
+  color: var(--aqua);
+  font-weight: 760;
+}
+.hero-modes strong,
+.hero-modes span {
+  display: inline-block;
+}
+.hero-actions {
+  gap: 26px;
+  margin-top: 31px;
+  flex-wrap: wrap;
+}
+.pixel-button {
+  justify-content: center;
+  gap: 11px;
+  padding: 0 24px 4px;
+  height: 58px;
+  background: var(--aqua);
+  color: #092734;
+  font-weight: 730;
+  font-size: 17px;
+  box-shadow: inset 0 -5px #2daea5;
+  clip-path: polygon(
+    6px 0,
+    calc(100% - 6px) 0,
+    calc(100% - 6px) 6px,
+    100% 6px,
+    100% calc(100% - 6px),
+    calc(100% - 6px) calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    6px calc(100% - 6px),
+    0 calc(100% - 6px),
+    0 6px,
+    6px 6px
+  );
+}
+.pixel-button:hover {
+  background: #91fff0;
+}
+.pixel-button:focus-visible {
+  box-shadow:
+    inset 0 0 0 4px white,
+    inset 0 0 0 7px #0a2a40;
+}
+.plain {
+  font-weight: 650;
+  gap: 9px;
+  text-shadow: 0 1px 3px #040b21;
+}
+.scene-picker {
+  position: absolute;
+  right: 0;
+  bottom: 46px;
+  font-weight: 620;
+  font-size: 15px;
+  gap: 2px;
+  background: #111933;
+  color: white;
+  border-radius: 9px;
+  border: 1px solid #596991;
+}
+.scene-picker span {
+  text-align: center;
+  min-width: 92px;
+}
+.scene-picker button,
+dialog button {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 8px;
+}
+.scene-picker button:hover,
+dialog button:hover {
+  background: #2d395a;
+  color: var(--aqua);
+}
+h2 {
+  font-size: clamp(31px, 3.15vw, 48px);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h3 {
+  font-size: 21px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.tour {
+  padding-block: clamp(48px, 5vw, 80px) clamp(64px, 7.5vw, 110px);
+  display: grid;
+  grid-template-columns: 0.8fr 2fr;
+  gap: clamp(36px, 6vw, 94px);
+  align-items: start;
+}
+.sections {
+  padding-top: 14px;
+}
+[role='tablist'] {
+  margin-top: 28px;
+  display: grid;
+  gap: 6px;
+}
+.sections button {
+  gap: 15px;
+  width: 100%;
+  font-size: 18px;
+  min-height: 56px;
+  font-weight: 610;
+  color: var(--soft);
+  padding-inline: 18px;
+  border-radius: 9px;
+}
+.sections button:hover {
+  background: #202945;
+  color: white;
+}
+.sections button[aria-selected='true'] {
+  background: #373043;
+  box-shadow: inset 4px 0 var(--gold);
+  color: var(--gold);
+}
+.screens {
+  min-width: 0;
+}
+.zoom {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+  border-radius: 13px;
+}
+.zoom img {
+  display: block;
+  border-radius: inherit;
+  width: 100%;
+  aspect-ratio: 1.61;
+  object-fit: contain;
+  outline: 1px solid #405073;
+  background: #161a30;
+}
+.zoom:after {
+  content: '';
+  width: 38px;
+  height: 38px;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: var(--page)
+    url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5%27/%3E%3C/svg%3E')
+    center/21px no-repeat;
+  border: 1px solid #63799d;
+  border-radius: 8px;
+  opacity: 0;
+}
+.zoom:is(:focus-visible, :hover):after {
+  opacity: 1;
+}
+figcaption {
+  color: #e3e9fb;
+  line-height: 1.55;
+  font-size: 18px;
+  margin-top: 18px;
+  max-width: 67ch;
+  text-wrap: pretty;
+}
+.caption {
+  color: #a9b9d7;
+  font-size: 14px;
+  margin-top: 8px;
+}
+.access {
+  background: var(--night);
+}
+.info {
+  padding-block: clamp(62px, 8vw, 115px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.28fr);
+  gap: clamp(36px, 8vw, 135px);
+}
+.info p {
+  color: var(--soft);
+  line-height: 1.64;
+  font-size: 17px;
+  margin-top: 12px;
+  max-width: 63ch;
+  text-wrap: pretty;
+}
+.info h2 + p {
+  margin-top: 20px;
+}
+.info ol {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+}
+.info li {
+  position: relative;
+  padding-left: 64px;
+  counter-increment: step;
+}
+.info li + li {
+  margin-top: 30px;
+}
+.info li:before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  color: var(--aqua);
+  background: #283452;
+  width: 40px;
+  height: 40px;
+  font-weight: 750;
+  font-size: 20px;
+  clip-path: polygon(
+    6px 0,
+    34px 0,
+    34px 6px,
+    40px 6px,
+    40px 34px,
+    34px 34px,
+    34px 40px,
+    6px 40px,
+    6px 34px,
+    0 34px,
+    0 6px,
+    6px 6px
+  );
+}
+.info li p {
+  margin-top: 7px;
+}
+.faq {
+  border-top: 1px solid var(--line);
+}
+details {
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  position: relative;
+  font-size: 19px;
+  font-weight: 620;
+  list-style: none;
+  line-height: 1.4;
+  padding: 20px 34px 20px 0;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details :is(summary:hover, summary:focus-visible) {
+  color: var(--aqua);
+}
+summary:after {
+  content: '+';
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 26px;
+  color: var(--aqua);
+  font-weight: 500;
+}
+details[open] summary:after {
+  content: '−';
+}
+.faq p {
+  margin-top: -5px;
+  margin-bottom: 22px;
+}
+footer {
+  border-top: 1px solid var(--line);
+  background: #0c1021;
+}
+footer .wrap {
+  gap: 30px;
+  justify-content: space-between;
+  padding-block: 35px;
+}
+footer p,
+footer div > div {
+  font-size: 14px;
+  color: #b7c6e2;
+  max-width: 57ch;
+  line-height: 1.55;
+}
+footer div > div {
+  display: flex;
+  gap: 18px;
+}
+footer div > div a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+dialog {
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #101327;
+  max-width: 95vw;
+  max-height: 95dvh;
+}
+dialog::backdrop {
+  background: #060819df;
+}
+dialog img {
+  width: auto;
+  height: auto;
+  max-width: 95vw;
+  max-height: 91dvh;
+  display: block;
+}
+dialog button {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  background: #10172f;
+  border: 1px solid #657594;
+}
+@media (max-width: 1070px) {
+  .wrap {
+    width: 89%;
+  }
+  .landscape {
+    padding-block: 64px 92px;
+  }
+  .pitch {
+    width: 52%;
+  }
+  .hero-actions {
+    gap: 10px 20px;
+  }
+  .tour {
+    grid-template-columns: 1fr 2.15fr;
+    gap: 32px;
+  }
+  .info {
+    gap: 43px;
+  }
+  .sections {
+    padding-top: 0;
+  }
+  footer .wrap {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 845px) {
+  .top .wrap {
+    gap: 16px;
+  }
+  nav {
+    gap: 16px;
+    font-size: 15px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .languages button {
+    min-width: 36px;
+  }
+  .platform {
+    font-size: 14px;
+  }
+  .tour,
+  .info {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  [role='tablist'] {
+    display: flex;
+    gap: 6px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+  }
+  .sections button {
+    width: auto;
+    font-size: 16px;
+    gap: 10px;
+    min-height: 44px;
+    padding-inline: 12px;
+  }
+  .sections button[aria-selected='true'] {
+    box-shadow: inset 0 -3px var(--gold);
+  }
+  h3 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 700px) {
+  nav {
+    display: none;
+  }
+  .languages {
+    margin-left: auto;
+  }
+  .top .wrap {
+    height: 66px;
+  }
+  .brand img {
+    width: 32px;
+    height: auto;
+  }
+  .scenery {
+    height: clamp(268px, 68vw, 355px);
+  }
+  .scenery img {
+    object-position: 83% center;
+  }
+  .hero:after {
+    background: linear-gradient(0deg, var(--page) 0, transparent 40%);
+    height: clamp(268px, 68vw, 355px);
+  }
+  .hero {
+    background: var(--page);
+  }
+  .landscape {
+    padding-block: clamp(235px, 58vw, 310px) 42px;
+    min-height: 0;
+  }
+  .scene-picker {
+    top: 14px;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    left: 0;
+    font-size: 13px;
+  }
+  .scene-picker button {
+    height: 36px;
+    width: 37px;
+  }
+  .scene-picker span {
+    min-width: 68px;
+  }
+  .pitch {
+    width: 100%;
+  }
+  .wordmark {
+    width: min(89%, 365px);
+  }
+  .platform {
+    font-size: 14px;
+  }
+  h1 {
+    margin-block: 19px 23px;
+  }
+  .hero-actions {
+    gap: 8px 19px;
+    margin-top: 24px;
+  }
+  .pixel-button {
+    width: 100%;
+  }
+  .plain {
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+  }
+  .tour {
+    border-top: 1px solid var(--line);
+    padding-block: 40px 56px;
+    gap: 19px;
+  }
+  .sections button svg:not(.wordmark) {
+    display: none;
+  }
+  .sections button {
+    font-size: 15px;
+    flex: 1;
+    padding-inline: 5px;
+    white-space: nowrap;
+  }
+  .sections button[aria-selected='true'] {
+    border-radius: 6px;
+  }
+  .info p,
+  figcaption {
+    font-size: 16px;
+  }
+  .info li {
+    padding-left: 47px;
+  }
+  .info li:before {
+    font-size: 16px;
+    transform: scale(0.81);
+    transform-origin: left top;
+  }
+  .info {
+    padding-block: 54px;
+  }
+  .caption {
+    font-size: 13px;
+  }
+  .info li + li {
+    margin-top: 24px;
+  }
+  footer .wrap {
+    gap: 17px;
+  }
+  summary {
+    font-size: 17px;
+  }
+}
+@media (max-width: 380px) {
+  .brand {
+    font-size: 17px;
+    gap: 7px;
+  }
+  .top .wrap {
+    gap: 5px;
+  }
+  .sections button {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#overview" data-en="Skip to overview">К обзору</a>
+  <header class="top" id="top">
+    <div class="wrap">
+      <a class="brand" href="#top"><img alt="" src="./assets/icon-dd26a39b93435e10.png" width="38" height="38"> Iskra Launcher</a>
+      <nav aria-label="Разделы" data-label="Sections">
+        <a href="#overview" data-en="Tour">Обзор</a>
+        <a href="#access" data-en="Sign-in">Вход</a>
+        <a href="#privacy" data-en="Privacy">Данные</a>
+      </nav>
+      <div class="languages" role="group" aria-label="Язык" data-label="Language">
+        <button type="button" lang="ru" aria-label="Русский" aria-pressed="true">RU</button>
+        <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="scenery" aria-hidden="true">
+        <img class="islands" alt="" fetchpriority="high" src="./assets/islands-870bc6e02cc3317b.webp">
+        <img class="portal" alt="" hidden loading="lazy" decoding="async" src="./assets/portal-78c384235a5924b6.webp">
+        <img class="valley" alt="" hidden loading="lazy" decoding="async" src="./assets/valley-c8d867d1ded03ce4.webp">
+      </div>
+      <div class="wrap landscape">
+        <div class="pitch">
+          <div class="platform">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>
+            Windows x64 <i aria-hidden="true"></i> <span data-en="In development">В разработке</span>
+          </div>
+          <h1 id="title"><span>Iskra Launcher</span><svg class="wordmark" aria-hidden="true" viewBox="0 0 48 16" shape-rendering="crispEdges"><path d="M0 0h4v1H0zM1 1h2v1H1zM1 2h2v1H1zM1 3h2v1H1zM1 4h2v1H1zM1 5h2v1H1zM0 6h4v1H0zM6 0h4v1H6zM5 1h2v1H5zM5 2h2v1H5zM6 3h3v1H6zM8 4h2v1H8zM8 5h2v1H8zM5 6h4v1H5zM11 0h2v1H11zM14 0h2v1H14zM11 1h2v1H11zM14 1h2v1H14zM11 2h4v1H11zM11 3h3v1H11zM11 4h4v1H11zM11 5h2v1H11zM14 5h2v1H14zM11 6h2v1H11zM14 6h2v1H14zM17 0h4v1H17zM17 1h2v1H17zM20 1h2v1H20zM17 2h2v1H17zM20 2h2v1H20zM17 3h4v1H17zM17 4h4v1H17zM17 5h2v1H17zM20 5h2v1H20zM17 6h2v1H17zM20 6h2v1H20zM24 0h3v1H24zM23 1h2v1H23zM26 1h2v1H26zM23 2h2v1H23zM26 2h2v1H26zM23 3h5v1H23zM23 4h2v1H23zM26 4h2v1H26zM23 5h2v1H23zM26 5h2v1H26zM23 6h2v1H23zM26 6h2v1H26z" transform="translate(0 0)"/><path d="M0 0h2v1H0zM0 1h2v1H0zM0 2h2v1H0zM0 3h2v1H0zM0 4h2v1H0zM0 5h2v1H0zM0 6h5v1H0zM7 0h3v1H7zM6 1h2v1H6zM9 1h2v1H9zM6 2h2v1H6zM9 2h2v1H9zM6 3h5v1H6zM6 4h2v1H6zM9 4h2v1H9zM6 5h2v1H6zM9 5h2v1H9zM6 6h2v1H6zM9 6h2v1H9zM12 0h2v1H12zM15 0h2v1H15zM12 1h2v1H12zM15 1h2v1H15zM12 2h2v1H12zM15 2h2v1H15zM12 3h2v1H12zM15 3h2v1H15zM12 4h2v1H12zM15 4h2v1H15zM12 5h2v1H12zM15 5h2v1H15zM13 6h3v1H13zM18 0h2v1H18zM22 0h2v1H22zM18 1h3v1H18zM22 1h2v1H22zM18 2h3v1H18zM22 2h2v1H22zM18 3h6v1H18zM18 4h2v1H18zM21 4h3v1H21zM18 5h2v1H18zM21 5h3v1H21zM18 6h2v1H18zM22 6h2v1H22zM26 0h4v1H26zM25 1h2v1H25zM25 2h2v1H25zM25 3h2v1H25zM25 4h2v1H25zM25 5h2v1H25zM26 6h4v1H26zM31 0h2v1H31zM34 0h2v1H34zM31 1h2v1H31zM34 1h2v1H34zM31 2h2v1H31zM34 2h2v1H34zM31 3h5v1H31zM31 4h2v1H31zM34 4h2v1H34zM31 5h2v1H31zM34 5h2v1H34zM31 6h2v1H31zM34 6h2v1H34zM37 0h5v1H37zM37 1h2v1H37zM37 2h2v1H37zM37 3h4v1H37zM37 4h2v1H37zM37 5h2v1H37zM37 6h5v1H37zM43 0h4v1H43zM43 1h2v1H43zM46 1h2v1H46zM43 2h2v1H43zM46 2h2v1H46zM43 3h4v1H43zM43 4h4v1H43zM43 5h2v1H43zM46 5h2v1H46zM43 6h2v1H43zM46 6h2v1H46z" transform="translate(0 9)"/></svg></h1>
+          <p class="hero-modes"><strong data-en="Sign in offline with a nickname">Войдите офлайн по нику</strong> <span data-en="or with Microsoft">или через Microsoft</span></p>
+          <p data-en="Back up worlds and manage your local library without internet. Playing Minecraft Java Edition requires a verified Microsoft account with game access.">Открывайте сборки и сохраняйте копии миров без интернета. Для запуска Minecraft Java Edition подтвердите право на игру через Microsoft.</p>
+          <div class="hero-actions">
+            <a class="pixel-button" href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 4v16M2 9h6"/></svg><span data-en="Explore Iskra">Посмотреть лаунчер</span></a>
+            <a class="plain" href="#access"><span data-en="How sign-in works">Как устроен вход</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+          </div>
+        </div>
+        <div class="scene-picker" role="group" aria-label="Сменить пейзаж" data-label="Change scenery">
+          <button type="button" data-step="-1" aria-label="Предыдущий пейзаж" data-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          <span aria-live="polite" id="scene-name">Острова</span>
+          <button type="button" data-step="1" aria-label="Следующий пейзаж" data-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="overview" class="wrap tour" aria-labelledby="tour-title">
+      <div class="sections">
+        <h2 id="tour-title" data-en="Inside Iskra">Внутри Искры</h2>
+        <div role="tablist" aria-orientation="vertical" aria-label="Экраны лаунчера" data-label="Launcher screens">
+          <button role="tab" id="t0" aria-controls="p0" aria-selected="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="3" y="14" width="8" height="7" rx="1"/><rect x="14" y="11" width="7" height="10" rx="1"/></svg>
+            <span data-en="Instances">Сборки</span>
+          </button>
+          <button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3-6 4 2 5 3-1v10h10V11l3 1 2-5-6-4a4 4 0 0 1-8 0Z"/></svg>
+            <span data-en="Skins">Скины</span>
+          </button>
+          <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 18V5l13-3v13M8 10l13-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg>
+            <span data-en="Sound">Музыка</span>
+          </button>
+          <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 8 9 10 4-2 9-5 9-10V6zM8 12l3 3 5-6"/></svg>
+            <span data-en="Sign-in">Вход</span>
+          </button>
+        </div>
+      </div>
+      <div class="screens">
+        <figure role="tabpanel" id="p0" aria-labelledby="t0">
+          <button class="zoom" type="button" aria-label="Увеличить библиотеку" data-label="Enlarge the library"><img loading="lazy" decoding="async" src="./assets/offline-library-e3a9993cf993af6a.webp" alt="Офлайн-профиль и четыре локальные сборки" data-alt="Offline profile with four local instances"></button>
+          <figcaption data-en="Sign in offline to manage your local library. Keep up to five snapshots per instance and back up worlds separately.">Офлайн-профиль открывает библиотеку на вашем компьютере. Для каждой сборки можно сохранить до пяти снимков и отдельно сделать копии миров.</figcaption>
+        </figure>
+        <figure role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+          <button class="zoom" type="button" aria-label="Увеличить примерочную" data-label="Enlarge the preview"><img loading="lazy" decoding="async" src="./assets/skins-21664a3be94757b7.webp" alt="Трёхмерная примерка скина в саду" data-alt="3D skin preview in the garden"></button>
+          <figcaption data-en="Try a PNG on a 3D model, turn it around and see it in motion. A local preview leaves your account unchanged.">Примерьте PNG на трёхмерной модели, поверните её и посмотрите на скин в движении. Примерка не меняет профиль игрока.</figcaption>
+        </figure>
+        <figure role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+          <button class="zoom" type="button" aria-label="Увеличить редактор звука" data-label="Enlarge the sound editor"><img loading="lazy" decoding="async" src="./assets/sound-668ecf15ba56d4bc.webp" alt="Редактор с отдельной громкостью музыки, природы и действий" data-alt="Separate volume controls for music, nature and effects"></button>
+          <figcaption data-en="Mix music, nature and action sounds separately. Music continues during downloads and pauses when the game starts.">Настройте громкость музыки, природы и действий отдельно. Музыка играет во время загрузки и встаёт на паузу при запуске игры.</figcaption>
+        </figure>
+        <figure role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+          <button class="zoom" type="button" aria-label="Увеличить экран входа" data-label="Enlarge the sign-in screen"><img loading="lazy" decoding="async" src="./assets/sign-in-911170094e4067f5.webp" alt="Два способа входа в Искру — офлайн по нику и через Microsoft" data-alt="Iskra sign-in choices for an offline nickname or a Microsoft account"></button>
+          <figcaption data-en="Choose a saved offline profile or enter a nickname. For Microsoft sign-in the beta displays a one-time code to use on Microsoft's own page.">Выберите сохранённый офлайн-профиль или введите ник. Для входа через Microsoft бета показывает одноразовый код. Введите его только на официальной странице Microsoft.</figcaption>
+        </figure>
+        <p class="caption" data-en="Preview images from a test profile. The skins and music screens are from an earlier prototype.">Снимки тестового профиля. Скины и музыка показаны на примере ранней версии.</p>
+      </div>
+    </section>
+    <section class="access" id="access">
+      <div class="wrap info">
+        <div><h2 data-en="Two ways to sign in">Два способа входа</h2><p data-en="Choose how to open Iskra in the launcher. Switch profiles at any time after closing the game. Your worlds stay on this computer.">Выберите способ входа в самом лаунчере. Профиль можно сменить, когда игра закрыта. Миры останутся на компьютере.</p></div>
+        <ol>
+          <li><h3 data-en="Offline with a nickname">Офлайн по нику</h3><p data-en="Choose Sign in offline. Use a saved profile or pick a nickname. No email or internet connection is needed to open installed instances, create snapshots, or back up and restore worlds.">Нажмите «Войти офлайн». Выберите сохранённый профиль или придумайте ник. Почта и интернет не нужны. Открывайте установленные сборки, делайте снимки, сохраняйте и восстанавливайте копии миров.</p></li>
+          <li><h3 data-en="Microsoft account">Через Microsoft</h3><p data-en="The beta can request a Microsoft sign-in code. Minecraft Java Edition integration is still in development. Gameplay, servers and online catalogs require a verified game profile and entitlement.">В бете уже можно получить код входа Microsoft. Подключение Minecraft Java Edition ещё в разработке. Запуск игры, серверы и сетевые каталоги требуют проверки игрового профиля и права на игру.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="wrap info privacy" id="privacy">
+      <div><h2 data-en="Your data">Ваши данные</h2><p data-en="This page is informational. It has no login form, analytics or advertising.">Здесь только информация о проекте. На странице нет формы входа, аналитики и рекламы.</p></div>
+      <div class="faq">
+        <details open><summary data-en="What stays on the computer?">Что хранится на компьютере?</summary><p data-en="Profiles, settings, saves and world backups stay on your device. On Windows the launcher uses system encryption for the Microsoft sign-in cache.">Профили, настройки, миры и их копии хранятся на устройстве. В Windows для кэша входа Microsoft используется системное шифрование.</p></details>
+        <details><summary data-en="Which services does Iskra contact?">К каким сервисам обращается Искра?</summary><p data-en="Offline sign-in works locally. Microsoft sign-in uses Microsoft, Xbox and Minecraft services. After verification, searches go to the selected mod catalog. Joining a server connects to the address you choose.">Офлайн-профиль хранится на компьютере. Для входа через Microsoft используются службы Microsoft, Xbox и Minecraft. После проверки запросы поиска идут в выбранный каталог модов. При подключении к серверу используется выбранный вами адрес.</p></details>
+        <details><summary data-en="What about existing worlds?">Что будет со старыми мирами?</summary><p data-en="Signing in does not transfer a world to a new identity. A profile with a different game ID may have a different inventory and achievements. Back up your world before opening it.">Вход не переносит старые миры на другой игровой идентификатор. У нового профиля могут отличаться инвентарь и достижения. Перед первым запуском старого мира сохраните резервную копию.</p></details>
+        <details><summary data-en="Where can I download the new release?">Где скачать новую версию?</summary><p data-en="The new version is not available for public download yet. Minecraft and game licenses are not included.">Публичное скачивание новой версии пока не открыто. Игра и лицензия Minecraft в комплект не входят.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#top"><img alt="" src="./assets/icon-dd26a39b93435e10.png" width="32" height="32">Iskra Launcher</a>
+      <p data-en="Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.">Искра не является официальным продуктом Minecraft. Проект не связан с Mojang и Microsoft и не одобрен ими.</p>
+      <div><a href="https://www.minecraft.net/en-us/eula" rel="noreferrer">EULA</a> <a href="https://www.minecraft.net/en-us/usage-guidelines" rel="noreferrer" data-en="Usage guidelines">Правила использования</a></div>
+    </div>
+  </footer>
+  <dialog aria-label="Снимок экрана" data-label="Screenshot"><button type="button" aria-label="Закрыть" data-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><img alt=""></dialog>
+  <script>;(() => {
+                           
+  const all = (selector        )                =>
+    Array.from(document.querySelectorAll             (selector))
+  const one =                                      (
+    selector        ,
+    parent                         = document
+  )    => {
+    const element = parent.querySelector   (selector)
+    if (!element) throw Error('Missing page element ' + selector)
+    return element
+  }
+  const root = document.documentElement
+  const scenes = all('.scenery img')
+  const sceneNames = { ru: ['Острова', 'Портал', 'Долина'], en: ['Islands', 'Portal', 'Valley'] }
+  const tabs = all('[role="tab"]')
+  const dialog = one                   ('dialog')
+  const strings = all('[data-en]').map((el) => ({
+    el,
+    ru: el.textContent,
+    en: el.dataset.en ?? ''
+  }))
+  const labels = all('[data-label],[data-alt]').map((el) => {
+    const attr = el.dataset.alt ? 'alt' : 'aria-label'
+    return {
+      el,
+      attr,
+      ru: el.getAttribute(attr) ?? '',
+      en: el.dataset.alt || el.dataset.label || ''
+    }
+  })
+  let scene = 0
+  function showScene(i        )       {
+    scene = (i + scenes.length) % scenes.length
+    scenes.forEach((img, n) => {
+      img.hidden = n !== scene
+    })
+    one('#scene-name').textContent = sceneNames[root.lang === 'en' ? 'en' : 'ru'][scene]
+  }
+  function language(lang        )       {
+    root.lang = lang
+    document.title = lang === 'ru' ? 'Iskra Launcher · Искра' : 'Iskra Launcher for Windows'
+    strings.forEach((entry) => {
+      entry.el.textContent = entry[lang]
+    })
+    labels.forEach((entry) => {
+      entry.el.setAttribute(entry.attr, entry[lang])
+    })
+    all('.languages button').forEach((b) => b.setAttribute('aria-pressed', String(b.lang === lang)))
+    showScene(scene)
+  }
+  const choose = (i        )       => {
+    tabs.forEach((button, n) => {
+      button.setAttribute('aria-selected', String(i === n))
+      button.tabIndex = i === n ? 0 : -1
+      one('#' + button.getAttribute('aria-controls')).hidden = i !== n
+    })
+  }
+  all('.languages button').forEach((b) =>
+    b.addEventListener('click', () => language(b.lang === 'en' ? 'en' : 'ru'))
+  )
+  all('[data-step]').forEach((b) =>
+    b.addEventListener('click', () => showScene(scene + Number(b.dataset.step)))
+  )
+  const narrow = matchMedia('(max-width:845px)')
+  const orientation = ()       =>
+    one('[role="tablist"]').setAttribute(
+      'aria-orientation',
+      narrow.matches ? 'horizontal' : 'vertical'
+    )
+  narrow.addEventListener('change', orientation)
+  orientation()
+  tabs.forEach((button, i) => {
+    button.addEventListener('click', () => choose(i))
+    button.addEventListener('keydown', (event) => {
+      const keys                         = {
+        ArrowDown: i + 1,
+        ArrowUp: i - 1,
+        ArrowRight: i + 1,
+        ArrowLeft: i - 1,
+        Home: 0,
+        End: tabs.length - 1
+      }
+      const next = keys[event.key]
+      if (next === undefined) return
+      event.preventDefault()
+      const n = (next + tabs.length) % tabs.length
+      choose(n)
+      tabs[n].focus()
+    })
+  })
+  all('.zoom').forEach((b) =>
+    b.addEventListener('click', () => {
+      const preview = one                  ('img', b),
+        target = one                  ('img', dialog)
+      target.src = preview.src
+      target.alt = preview.alt
+      dialog.showModal()
+    })
+  )
+  one('button', dialog).addEventListener('click', () => dialog.close())
+  dialog.addEventListener('click', (ev) => {
+    if (ev.target === dialog) dialog.close()
+  })
+  const requested = new URLSearchParams(location.search).get('lang')
+  language(
+    requested === 'en' || (requested !== 'ru' && !navigator.language.toLowerCase().startsWith('ru'))
+      ? 'en'
+      : 'ru'
+  )
+})()
+</script>
+</body>
+</html>
