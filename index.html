@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; style-src 'sha256-1jlEHXql4nD+TMaE3MdbZCCokzcQbJ4cW9GizObrS0E='; script-src 'sha256-kWmJL88jg4pcwMwE+BAeajhRsUZaM59vF/ZNiwvkQh8='">
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; style-src 'sha256-xDc+lHsLp7SThwCgv1SS4SC7m7kZkh6kJEQzLJrRt30='; script-src 'sha256-y/XZkr0od8z2oIZ6AVDSiW3mpC+O20lfMBMmqXaymcU='">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Искра — независимый лаунчер для Minecraft Java Edition на Windows. Сборки, моды, серверы и резервные копии. Вход по нику или через Microsoft. Закрытая бета.">
@@ -1503,6 +1503,358 @@ html:not(.interactive) .mill-intro {
     max-width: 37ch;
   }
 }
+
+/* Same crop for the static illustration and light canvas overlay. */
+#drift {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  object-position: 76% 52%;
+  image-rendering: pixelated;
+}
+#drift.portal {
+  object-position: 85% center;
+}
+#drift.valley {
+  object-position: 82% 68%;
+}
+#sky-motion {
+  position: relative;
+  border-radius: 8px 0 0 8px;
+}
+#sky-motion:after {
+  content: '';
+  position: absolute;
+  right: 0;
+  height: 21px;
+  width: 1px;
+  background: #526287;
+}
+#sky-motion svg,
+#film-switch svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  stroke-width: 2.5;
+}
+:is(#sky-motion, #film-switch)[aria-pressed='false'] .pause,
+:is(#sky-motion, #film-switch)[aria-pressed='true'] .start {
+  display: none;
+}
+.hero-actions .plain svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+.hero-actions .plain svg path {
+  stroke-width: 1.4;
+}
+.mode-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 11px;
+  border: 1px solid #43547a;
+  background: #111933;
+  padding: 4px;
+}
+.mode-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 19px;
+  font-weight: 640;
+  color: var(--soft);
+  border-radius: 7px;
+}
+.mode-tabs button[aria-pressed='true'] {
+  color: #0a2833;
+  background: var(--aqua);
+}
+.mode-tabs button:hover:not([aria-pressed='true']) {
+  color: white;
+  background: #203255;
+}
+.mode-tabs svg {
+  width: 18px;
+  height: 18px;
+}
+.mode-tabs button + button svg {
+  fill: currentColor;
+  stroke-width: 1.45;
+}
+#theater {
+  color: #eef4ff;
+  background: #121a32;
+  border-radius: 0 14px 14px 0;
+  outline: 1px solid #445378;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  align-items: center;
+  margin-left: var(--side);
+  height: var(--picture);
+  min-width: 0;
+  overflow: hidden;
+}
+.showcase[data-playing-scene] .screens .zoom {
+  display: none;
+}
+.take-title,
+.film-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px clamp(13px, 2.2cqw, 30px);
+}
+.take-title {
+  justify-content: space-between;
+}
+.take-title h3 {
+  font-weight: 700;
+  font-size: clamp(18px, 2.1cqw, 27px);
+}
+.take-title small {
+  color: #c5d5ed;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.projection {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #081123;
+  aspect-ratio: 16/9;
+  width: 100%;
+  min-height: 0;
+}
+.projection video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  object-fit: contain;
+}
+.projection[data-state='paused']:before,
+.projection[data-state='loading']:before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  margin: auto;
+  width: clamp(48px, 5cqw, 64px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  border: 1px solid #ccd9fa77;
+  background: #0a132cd9
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%235af5e0' d='M6 3L21 12L6 21Z'/%3E%3C/svg%3E")
+    53% center/48% no-repeat;
+  border-radius: 50%;
+}
+.projection[data-state='loading']:before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='%235af5e0' stroke-width='3' d='M5 9v6M12 9v6M19 9v6'/%3E%3C/svg%3E");
+}
+.playback-note {
+  position: absolute;
+  inset: auto 10px 10px;
+  z-index: 2;
+  font-size: 14px;
+  line-height: 1.45;
+  background: #091125;
+  padding: 10px;
+  color: #ffdc85;
+  border-radius: 5px;
+  pointer-events: none;
+}
+.film-controls button,
+.film-controls a {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #273553;
+  color: #e3f1ff;
+  border-radius: 7px;
+}
+#film-switch {
+  color: var(--aqua);
+}
+.film-controls button:hover:not(:disabled),
+.film-controls a:hover {
+  background: #354671;
+  color: var(--aqua);
+}
+.film-controls button:disabled {
+  cursor: default;
+}
+#next-moment,
+#lamp-link {
+  padding-inline: 14px;
+  font-size: 14px;
+  font-weight: 640;
+  color: #ffda82;
+  white-space: nowrap;
+}
+#film-time {
+  flex: 1;
+  min-width: 46px;
+  accent-color: var(--aqua);
+  cursor: pointer;
+  height: 44px;
+  margin: 0;
+}
+#film-time:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+.film-controls output {
+  font:
+    600 14px 'Segoe UI',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+  white-space: nowrap;
+  text-align: center;
+  min-width: 85px;
+}
+#film-large svg {
+  width: 20px;
+  height: 20px;
+}
+html:not(.interactive) :is(.mode-tabs, .hero-actions [data-panorama]) {
+  display: none;
+}
+@media (max-width: 945px) {
+  .tour-intro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .mode-tabs button {
+    padding-inline: 14px;
+  }
+  #theater {
+    margin: 0;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    grid-template-rows: auto auto auto;
+  }
+  .showcase[data-playing-scene] .paging {
+    top: auto;
+    bottom: auto;
+    position: static;
+    margin: 10px auto;
+  }
+  .showcase[data-playing-scene] figcaption {
+    padding-top: 18px;
+    min-height: 0;
+  }
+  .take-title {
+    min-height: 58px;
+  }
+}
+@media (max-width: 700px) {
+  #drift.islands {
+    object-position: 83% center;
+  }
+  .mode-tabs {
+    width: 100%;
+    max-width: 370px;
+  }
+  .mode-tabs button {
+    flex: 1;
+    padding: 0 9px;
+    font-size: 15px;
+    gap: 8px;
+  }
+  .mode-tabs button svg {
+    width: 17px;
+  }
+  .take-title small {
+    font-size: 12px;
+    white-space: normal;
+  }
+  .take-title {
+    gap: 8px;
+  }
+  .take-title h3 {
+    font-size: 16px;
+  }
+  .film-controls {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    gap: 6px 9px;
+    padding: 8px;
+  }
+  .film-controls output {
+    font-size: 12px;
+    min-width: 70px;
+  }
+  #film-time {
+    width: 100%;
+    padding: 0;
+  }
+  #next-moment,
+  #lamp-link {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  #film-large {
+    grid-row: 1;
+    grid-column: 4;
+  }
+}
+@media (max-width: 370px) {
+  .mode-tabs button {
+    font-size: 14px;
+    padding: 0 6px;
+  }
+  .take-title {
+    padding-inline: 9px;
+  }
+  .take-title small {
+    max-width: 77px;
+  }
+}
+#theater:is(:fullscreen, .wide-view) {
+  width: 100vw;
+  height: 100dvh;
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  z-index: 30;
+  border-radius: 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #070d1c;
+}
+#theater:is(:fullscreen, .wide-view) .projection {
+  height: 100%;
+  aspect-ratio: auto;
+}
+body:has(.wide-view) {
+  overflow: hidden;
+}
+
+#theater:fullscreen .film-controls,
+#theater.wide-view .film-controls {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+@media (max-width: 700px) {
+  .take-title small {
+    text-align: right;
+  }
+  .take-title h3 {
+    font-size: 16px;
+  }
+}
 </style>
 </head>
 <body>
@@ -1513,7 +1865,7 @@ html:not(.interactive) .mill-intro {
       <nav aria-label="Разделы" data-label="Sections">
         <a href="#overview" data-en="Tour">Обзор</a>
         <a href="#access" data-en="Sign-in">Вход</a>
-        <a href="#scenes" data-en="Live scenery">Пейзажи</a>
+        <a href="#panoramas" data-panorama data-en="Live scenery">Пейзажи</a>
         <a href="#privacy" data-en="FAQ">Вопросы</a>
       </nav>
       <div class="languages" role="group" aria-label="Язык" data-label="Language">
@@ -1525,6 +1877,7 @@ html:not(.interactive) .mill-intro {
   <main>
     <section class="hero" aria-labelledby="title">
       <div class="scenery" aria-hidden="true">
+        <canvas id="drift" width="1086" height="362"></canvas>
         <img class="islands" alt="" fetchpriority="high" src="./assets/islands-870bc6e02cc3317b.webp">
         <img class="portal" alt="" hidden loading="lazy" decoding="async" src="./assets/portal-78c384235a5924b6.webp">
         <img class="valley" alt="" hidden loading="lazy" decoding="async" src="./assets/valley-c8d867d1ded03ce4.webp">
@@ -1540,10 +1893,13 @@ html:not(.interactive) .mill-intro {
           <p data-en="Build a modpack, try on a skin and add a server with a nickname. Playing Minecraft Java Edition requires verified game access through Microsoft.">Соберите свой набор модов, примерьте скин и добавьте сервер. Для запуска Minecraft Java Edition понадобится аккаунт Microsoft с правом на игру.</p>
           <div class="hero-actions">
             <a class="pixel-button" href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 4v16M2 9h6"/></svg><span data-en="Explore Iskra">Заглянуть внутрь</span></a>
-            <a class="plain" href="#access"><span data-en="Sign-in options">Как войти</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+            <a class="plain" href="#panoramas" data-panorama><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg><span data-en="Watch the scenes">Живые пейзажи</span></a>
           </div>
         </div>
         <div class="scene-picker" role="group" aria-label="Сменить пейзаж" data-label="Change scenery">
+          <button id="sky-motion" type="button" aria-pressed="false" aria-label="Включить движение фона">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M7 4v16l13-8Z"/><path class="pause" d="M8 5v14M16 5v14"/></svg>
+          </button>
           <button type="button" data-step="-1" aria-label="Предыдущий пейзаж" data-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
           <span aria-live="polite" id="scene-name">Острова</span>
           <button type="button" data-step="1" aria-label="Следующий пейзаж" data-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
@@ -1551,9 +1907,12 @@ html:not(.interactive) .mill-intro {
       </div>
     </section>
     <section id="overview" class="wrap tour" aria-labelledby="tour-title">
-      <div class="tour-intro">
+      <div class="tour-intro" id="panoramas">
         <h2 id="tour-title" data-en="Inside Iskra">Внутри «Искры»</h2>
-        <p data-en="Use the menu to switch screens. Select an image to see it full size.">Переключайте разделы в меню. Нажмите на снимок, чтобы рассмотреть детали.</p>
+        <div class="mode-tabs" role="group" aria-label="Что посмотреть" data-label="View mode">
+          <button id="photo-view" type="button" aria-pressed="true" aria-controls="theater"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 4v16M2 9h6"/></svg><span data-en="Screens">Интерфейс</span></button>
+          <button id="scene-view" type="button" aria-pressed="false" aria-controls="theater"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg><span data-en="Live scenery">Пейзажи</span></button>
+        </div>
       </div>
       <div class="showcase">
         <div class="sections">
@@ -1570,51 +1929,68 @@ html:not(.interactive) .mill-intro {
           </div>
         </div>
         <div class="screens">
-            <figure role="tabpanel" id="panel-home" aria-labelledby="tab-home" hidden>
+          <section id="theater" aria-label="Живые пейзажи" data-label="Living scenes" hidden>
+            <div class="take-title"><h3 aria-live="polite"></h3><small class="transfer"></small></div>
+            <div class="projection">
+              <video id="loop" muted loop playsinline preload="none" aria-label="Пейзаж"></video>
+              <p class="playback-note" role="status" hidden></p>
+            </div>
+            <div class="film-controls">
+              <button type="button" id="film-switch" aria-pressed="false" aria-label="Смотреть пейзаж">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M7 4v16l13-8Z"/><path class="pause" d="M8 5v14M16 5v14"/></svg>
+              </button>
+              <input type="range" min="0" max="28" value="0" step=".1" id="film-time" aria-label="Момент сцены" data-label="Scene position" disabled>
+              <output for="film-time" aria-live="off"></output>
+              <button type="button" id="next-moment" hidden></button>
+              <a href="#scenes" id="lamp-link" hidden data-en="Try the lamps">Зажечь лампы</a>
+              <button type="button" id="film-large" aria-label="На весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+            </div>
+          </section>
+            <figure role="tabpanel" id="panel-home" data-mb="2.7" data-track="./assets/home-scene-e7989379130d0f60.mp4" data-still="./assets/home-still-df3484ae023aac9c.webp" aria-labelledby="tab-home" hidden>
               <button class="zoom" type="button" aria-label="Увеличить экран «Главная»" data-label="Enlarge the Home screen"><img width="1220" height="770" data-src="./assets/home-2d131a0f10a36730.webp" alt="Главный экран с последней сборкой и быстрым выбором другой" data-alt="The last played instance and a row of shortcuts"></button>
               <figcaption><h3 data-en="Ready for your next session">Всё для следующей игры</h3>
                 <p data-en="Your last instance is front and center. Pick another one below, change the scenery or open a friend’s invitation. Music keeps playing during downloads.">Последняя сборка на виду. Выберите другую внизу экрана, поменяйте обложку или откройте приглашение друга. Музыка продолжит играть, пока скачиваются файлы.</p>
                 <button type="button" class="sound-shot" aria-haspopup="dialog" data-en="View the sound mixer">Посмотреть редактор звука</button>
               </figcaption>
             </figure>
-            <figure role="tabpanel" id="panel-library" aria-labelledby="tab-library">
+            <figure role="tabpanel" id="panel-library" data-mb="3.4" data-track="./assets/library-scene-6e138d32b925ff39.mp4" data-still="./assets/library-still-dffc0981bf91438f.webp" aria-labelledby="tab-library">
               <button class="zoom" type="button" aria-label="Увеличить экран «Сборки»" data-label="Enlarge the Instances screen"><img width="1220" height="770" data-src="./assets/library-6f54e1b1e0f5bf5c.webp" alt="Четыре сборки с разными загрузчиками и биом под стеклом" data-alt="Four instances with different loaders and a biome under glass"><noscript><img width="1220" height="770" loading="lazy" src="./assets/library-6f54e1b1e0f5bf5c.webp" alt="Четыре сборки с разными загрузчиками и биом под стеклом" data-alt="Four instances with different loaders and a biome under glass"></noscript></button>
               <figcaption><h3 data-en="A separate space for every instance">У каждой сборки свой мир</h3>
                 <p data-en="Keep one world vanilla and try Fabric, Forge or NeoForge in another. Each instance has its own mods, settings and saves. Iskra keeps up to five snapshots per instance.">Оставьте один мир без модов, а для другого выберите Fabric, Forge или NeoForge. Моды, настройки и сохранения лежат в отдельных папках. Для каждой сборки «Искра» хранит до пяти снимков.</p>
               </figcaption>
             </figure>
-            <figure role="tabpanel" id="panel-servers" aria-labelledby="tab-servers" hidden>
+            <figure role="tabpanel" id="panel-servers" data-mb="5.9" data-track="./assets/servers-scene-9ca63379a4acef5d.mp4" data-still="./assets/servers-still-5d6262da69403ac9.webp" aria-labelledby="tab-servers" hidden>
               <button class="zoom" type="button" aria-label="Увеличить экран «Серверы»" data-label="Enlarge the Servers screen"><img width="1220" height="770" data-src="./assets/servers-31c85ac9ee89615b.webp" alt="Добавление сервера по адресу или приглашению на фоне зимнего вокзала" data-alt="A winter station with options to add a server or open an invite"></button>
               <figcaption><h3 data-en="Join your friends">К друзьям по приглашению</h3>
                 <p data-en="Enter an address or open an invitation. Check the server and link the right instance using just a nickname. Joining the game requires verified access to Java Edition.">Введите адрес или откройте приглашение. Проверьте сервер и привяжите нужную сборку. Всё это доступно по нику. Для подключения к игре потребуется подтверждённый доступ к Java Edition.</p>
               </figcaption>
             </figure>
-            <figure role="tabpanel" id="panel-authors" aria-labelledby="tab-authors" hidden>
+            <figure role="tabpanel" id="panel-authors" data-mb="2.5" data-track="./assets/authors-scene-63b8a13f58c8797d.mp4" data-still="./assets/authors-still-09a1e9d9b0de8fe0.webp" aria-labelledby="tab-authors" hidden>
               <button class="zoom" type="button" aria-label="Увеличить экран «От авторов»" data-label="Enlarge the From the team screen"><img width="1220" height="770" data-src="./assets/authors-c74f93e82543ee7e.webp" alt="Медная мастерская для будущих сборок команды" data-alt="A copper workshop for the team’s future modpacks"></button>
               <figcaption><h3 data-en="The team’s workshop">Мастерская команды</h3>
                 <p data-en="This is where we’ll share modpacks built and tested by our team. There are no team packs yet. In the meantime, explore community projects on Modrinth.">Здесь появятся модпаки нашей команды. Пока мастерская пуста, в разделе «Модпаки» можно выбрать готовую сборку из каталога Modrinth.</p>
               </figcaption>
             </figure>
-            <figure role="tabpanel" id="panel-modpacks" aria-labelledby="tab-modpacks" hidden>
-              <button class="zoom" type="button" aria-label="Увеличить экран «Модпаки»" data-label="Enlarge the Modpacks screen"><img width="1220" height="770" data-src="./assets/modpacks-f8f9b8e5d81f4402.webp" alt="Поиск модпаков, фильтр версий и импорт из файла или по ссылке" data-alt="Modpack search, version filter and import buttons for files and links"></button>
+            <figure role="tabpanel" id="panel-modpacks" data-mb="5.6" data-track="./assets/modpacks-scene-8681bcf03f7cd503.mp4" data-still="./assets/modpacks-still-a5b4e7b8268e3c75.webp" aria-labelledby="tab-modpacks" hidden>
+              <button class="zoom" type="button" aria-label="Увеличить экран «Модпаки»" data-label="Enlarge the Modpacks screen"><img width="1220" height="770" data-src="./assets/modpacks-96ffa761b19d0cde.webp" alt="Поиск модпаков, фильтр версий и импорт из файла или по ссылке" data-alt="Modpack search, version filter and import buttons for files and links"></button>
               <figcaption><h3 data-en="Start with a ready-made pack">Готовая сборка из каталога или файла</h3>
                 <p data-en="Find a pack on Modrinth or import a .mrpack file. Iskra downloads available files and tells you which ones to add manually if an author restricts downloads.">Найдите модпак на Modrinth или импортируйте файл .mrpack. «Искра» скачает доступные файлы и покажет, какие придётся добавить вручную, если автор ограничил загрузку.</p>
               </figcaption>
             </figure>
-            <figure role="tabpanel" id="panel-mods" aria-labelledby="tab-mods" hidden>
-              <button class="zoom" type="button" aria-label="Увеличить экран «Моды»" data-label="Enlarge the Mods screen"><img width="1220" height="770" data-src="./assets/mods-992a8ab71d3089a1.webp" alt="Вкладки модов, ресурспаков, шейдеров и датапаков с фильтрами" data-alt="Tabs for mods, resource packs, shaders and data packs with filters"></button>
+            <figure role="tabpanel" id="panel-mods" data-mb="11.4" data-track="./assets/mods-scene-5f97d6333314577f.mp4" data-still="./assets/mods-still-b906135de50a002f.webp" aria-labelledby="tab-mods" hidden>
+              <button class="zoom" type="button" aria-label="Увеличить экран «Моды»" data-label="Enlarge the Mods screen"><img width="1220" height="770" data-src="./assets/mods-651903f0dd71e1b6.webp" alt="Вкладки модов, ресурспаков, шейдеров и датапаков с фильтрами" data-alt="Tabs for mods, resource packs, shaders and data packs with filters"></button>
               <figcaption><h3 data-en="Find the right additions">Подберите дополнения к сборке</h3>
                 <p data-en="Filter mods by game version and loader. Browse resource packs, shaders and data packs in the same place. Disable individual mods and switch them back on later.">Отфильтруйте моды по версии игры и загрузчику. Здесь же можно выбрать ресурспаки, шейдеры и датапаки. Установленные моды можно отключать по одному и включать снова.</p>
               </figcaption>
             </figure>
-            <figure role="tabpanel" id="panel-skins" aria-labelledby="tab-skins" hidden>
+            <figure role="tabpanel" id="panel-skins" data-mb="2.3" data-track="./assets/skins-scene-37036c1d72ec5bde.mp4" data-still="./assets/skins-still-28e9af5e26c9ef5d.webp" aria-labelledby="tab-skins" hidden>
               <button class="zoom" type="button" aria-label="Увеличить экран «Скины»" data-label="Enlarge the Skins screen"><img width="1220" height="770" data-src="./assets/skins-1dc49cabbaa59c52.webp" alt="Трёхмерная модель персонажа в саду с переключателями движения" data-alt="A 3D character in a garden with pose controls"></button>
               <figcaption><h3 data-en="See your skin in motion">Примерьте скин в движении</h3>
                 <p data-en="Choose a PNG, rotate the model and see how the skin looks as your character walks. A local preview keeps the file on your computer and leaves your game profile unchanged.">Откройте PNG, поверните модель и посмотрите, как скин выглядит при ходьбе. Локальная примерка не меняет игровой профиль и не отправляет файл на сервер.</p>
               </figcaption>
             </figure>
-            <figure role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" hidden>
-              <button class="zoom" type="button" aria-label="Увеличить экран «Настройки»" data-label="Enlarge the Settings screen"><img width="1220" height="770" data-src="./assets/settings-7065e74329845d36.webp" alt="Параметры памяти, разрешения, видеокарты и звука с мельницей над ними" data-alt="Memory, display, GPU and sound settings beneath the watermill"></button>
+            <figure role="tabpanel" id="panel-settings" data-mb="4.7"  aria-labelledby="tab-settings" hidden>
+              <button class="zoom" type="button" aria-label="Увеличить экран «Настройки»" data-label="Enlarge the Settings screen"><img width="1220" height="770" data-src="./assets/settings-b59a9cf3b6311cba.webp" alt="Параметры памяти, разрешения, видеокарты и звука с мельницей над ними" data-alt="Memory, display, GPU and sound settings beneath the watermill"></button>
               <figcaption><h3 data-en="Tune the game for your computer">Настройте игру под свой компьютер</h3>
                 <p data-en="Set a memory limit and game window size. Adjust music, nature sounds and action effects independently in the mixer. You can pause the moving scenery.">Задайте лимит памяти и размер окна игры. В редакторе звука отдельно настраиваются музыка, звуки природы и действий. Движение фонов можно поставить на паузу.</p>
                 <button type="button" class="sound-shot" aria-haspopup="dialog" data-en="View the sound mixer">Посмотреть редактор звука</button>
@@ -1628,7 +2004,7 @@ html:not(.interactive) .mill-intro {
         </div>
         <span class="sr-only" id="screen-change" aria-live="polite"></span>
       </div>
-      <p class="caption"><span data-en="Russian interface from a 1.9.0-beta.10 test profile. Catalog entries are examples.">Снимки из тестового профиля 1.9.0-beta.10. Карточки в каталогах приведены для примера.</span></p>
+      <p class="caption"><span data-en="Choose a section to switch views. Screens show the Russian 1.9.0-beta.11 test profile with sample catalog entries.">Выберите раздел в меню. Снимки из тестового профиля 1.9.0-beta.11, карточки в каталогах приведены для примера.</span></p>
     </section>
 
     <section class="access" id="access" aria-labelledby="access-title">
@@ -1719,393 +2095,6 @@ html:not(.interactive) .mill-intro {
     </div>
     <div class="viewer-scroll" tabindex="0" role="region" aria-label="Снимок экрана" data-label="Screenshot"><img width="1220" height="770" alt=""></div>
   </dialog>
-  <script>;(() => {
-
-  const all = (selector        )                =>
-    Array.from(document.querySelectorAll             (selector))
-  const one =                                      (
-    selector        ,
-    scope                         = document
-  )    => {
-    const result = scope.querySelector   (selector)
-    if (!result) throw Error('Missing site element ' + selector)
-    return result
-  }
-  const root = document.documentElement
-  const sceneImages = all('.scenery img')
-  const tabs = all('[role="tab"]')
-  const dialog = one                   ('dialog')
-  const expanded = one                  ('img', dialog)
-  const film = one                  ('.pond video')
-  const motion = one                   ('#motion')
-  const level = one                  ('#memory')
-  const lamps = one                   ('.pond canvas')
-  const narrow = matchMedia('(max-width:945px)')
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const sceneNames = { ru: ['Острова', 'Портал', 'Долина'], en: ['Islands', 'Portal', 'Valley'] }
-  const strings = all('[data-en]').map((el) => ({
-    el,
-    ru: el.textContent,
-    en: el.dataset.en ?? ''
-  }))
-  const labels = all('[data-label],[data-alt]').map((el) => {
-    const attr = el.dataset.alt ? 'alt' : 'aria-label'
-    return {
-      el,
-      attr,
-      ru: el.getAttribute(attr) ?? '',
-      en: el.dataset.alt || el.dataset.label || ''
-    }
-  })
-  let scene = 0
-  let selected = 1
-  let lang         = 'ru'
-  let tourReady = false
-  let wanted = false
-  let closeTarget
-  const localized = (ru        , en        )         => (lang === 'ru' ? ru : en)
-  const loadImage = (img                  )       => {
-    if (!img.hasAttribute('src') && img.dataset.src) {
-      img.decoding = 'async'
-      img.src = img.dataset.src
-    }
-  }
-  function showScene(index        )       {
-    scene = (index + sceneImages.length) % sceneImages.length
-    sceneImages.forEach((image, n) => {
-      image.hidden = n !== scene
-    })
-    one('#scene-name').textContent = sceneNames[lang][scene]
-  }
-  const selectedPhoto = ()                   => one('.screens figure:not([hidden]) img')
-  const showTab = (index        )       => {
-    selected = (index + tabs.length) % tabs.length
-    tabs.forEach((tab, n) => {
-      tab.setAttribute('aria-selected', String(n === selected))
-      tab.tabIndex = n === selected ? 0 : -1
-      one('#' + tab.getAttribute('aria-controls')).hidden = n !== selected
-    })
-    if (tourReady) loadImage(selectedPhoto())
-    one('#screen-number').textContent = String(selected + 1) + ' / ' + tabs.length
-    one('#screen-change').textContent = tabs[selected].textContent
-  }
-  const updateOrientation = ()       => {
-    one('[role="tablist"]').setAttribute(
-      'aria-orientation',
-      narrow.matches ? 'horizontal' : 'vertical'
-    )
-  }
-  const previewScroll = one('.viewer-scroll')
-  const magnify = one('#magnify')
-  const stepButtons = all('[data-photo]')
-  let browsing = false
-  function zoomAt(actual         , fx = 0.5, fy = 0.5)       {
-    magnify.setAttribute('aria-pressed', String(actual))
-    previewScroll.classList.toggle('actual', actual)
-    if (actual) {
-      previewScroll.scrollLeft = expanded.clientWidth * fx - previewScroll.clientWidth / 2
-      previewScroll.scrollTop = expanded.clientHeight * fy - previewScroll.clientHeight / 2
-    } else {
-      previewScroll.scrollLeft = 0
-      previewScroll.scrollTop = 0
-    }
-  }
-  function viewPhoto(photo                  )       {
-    loadImage(photo)
-    expanded.src = photo.src
-    expanded.alt = photo.alt
-    one('#preview-title').textContent = browsing
-      ? tabs[selected].textContent
-      : photo.id === 'sound-photo'
-        ? localized('Звук и музыка', 'Sound mixer')
-        : localized('Вход', 'Sign-in')
-    zoomAt(false)
-  }
-  function updateZoomButton()       {
-    if (!dialog.open) return
-    magnify.hidden = previewScroll.clientWidth >= 1220 && previewScroll.clientHeight >= 770
-    if (magnify.hidden) zoomAt(false)
-  }
-  window.addEventListener('resize', updateZoomButton)
-  function stepPhoto(n        )       {
-    showTab(selected + n)
-    viewPhoto(selectedPhoto())
-  }
-  function openPhoto(photo                  , source             )       {
-    closeTarget = source
-    browsing = !!source.closest('.screens') && !source.classList.contains('sound-shot')
-    stepButtons.forEach((b) => {
-      b.hidden = !browsing
-    })
-    viewPhoto(photo)
-    dialog.showModal()
-    updateZoomButton()
-    if (wanted) pause()
-  }
-  dialog.addEventListener('close', () => {
-    expanded.removeAttribute('src')
-    if (browsing) closeTarget = one('.screens figure:not([hidden]) .zoom')
-    closeTarget?.focus({ preventScroll: true })
-    closeTarget = undefined
-  })
-  one('#dismiss').addEventListener('click', () => dialog.close())
-  dialog.addEventListener('click', (e) => {
-    if (e.target === dialog) dialog.close()
-  })
-  magnify.addEventListener('click', () => {
-    zoomAt(!previewScroll.classList.contains('actual'))
-    if (previewScroll.classList.contains('actual')) previewScroll.focus({ preventScroll: true })
-  })
-  expanded.addEventListener('click', (event) => {
-    if (magnify.hidden) return
-    const box = expanded.getBoundingClientRect()
-    zoomAt(
-      !previewScroll.classList.contains('actual'),
-      (event.clientX - box.x) / box.width,
-      (event.clientY - box.y) / box.height
-    )
-  })
-  stepButtons.forEach((button) =>
-    button.addEventListener('click', () => stepPhoto(Number(button.dataset.photo)))
-  )
-  dialog.addEventListener('keydown', (ev) => {
-    if (
-      !browsing ||
-      previewScroll.classList.contains('actual') ||
-      ev.altKey ||
-      ev.ctrlKey ||
-      ev.metaKey
-    )
-      return
-    if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return
-    ev.preventDefault()
-    stepPhoto(ev.key === 'ArrowLeft' ? -1 : 1)
-  })
-  all('.zoom').forEach((b) => b.addEventListener('click', () => openPhoto(one('img', b), b)))
-  all('.sound-shot').forEach((b) =>
-    b.addEventListener('click', () => openPhoto(one('#sound-photo'), b))
-  )
-  all('[data-step]').forEach((b) =>
-    b.addEventListener('click', () => showScene(scene + Number(b.dataset.step)))
-  )
-  all('[data-tour]').forEach((b) =>
-    b.addEventListener('click', () => {
-      tourReady = true
-      showTab(selected + Number(b.dataset.tour))
-    })
-  )
-  narrow.addEventListener('change', updateOrientation)
-  updateOrientation()
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => {
-      tourReady = true
-      showTab(i)
-    })
-    tab.addEventListener('keydown', (event) => {
-      const keys                         = {
-        Home: 0,
-        End: tabs.length - 1,
-        ArrowLeft: i - 1,
-        ArrowRight: i + 1,
-        ArrowDown: i + (narrow.matches ? 4 : 1),
-        ArrowUp: i - (narrow.matches ? 4 : 1)
-      }
-      const next = keys[event.key]
-      if (next === undefined || event.ctrlKey || event.altKey || event.metaKey) return
-      event.preventDefault()
-      tourReady = true
-      showTab(next)
-      tabs[selected].focus()
-    })
-  })
-
-  // Only load artwork that is near the viewport. The movie always needs a user gesture.
-  function whenNear(selector        , fn            )       {
-    if (!('IntersectionObserver' in window)) {
-      fn()
-      return
-    }
-    const watcher = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.04))
-          return
-        watcher.disconnect()
-        fn()
-      },
-      { threshold: 0.04 }
-    )
-    watcher.observe(one(selector))
-  }
-  whenNear('.showcase', () => {
-    tourReady = true
-    loadImage(selectedPhoto())
-  })
-  whenNear('.login-view', () => loadImage(one('.login-view img')))
-  whenNear('.pond', () => loadImage(one('.pond img')))
-
-  // This overlay follows the same registration points in both the movie and its poster.
-  function showMemory()       {
-    const value = level.valueAsNumber
-    const description =
-      value.toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US') + localized(' ГБ', ' GB')
-    one                   ('#memory-output').value = description
-    level.setAttribute('aria-valuetext', description)
-    const ctx = lamps.getContext('2d')
-    if (!ctx) return
-    ctx.clearRect(0, 0, lamps.width, lamps.height)
-    const glow = (
-      x        ,
-      y        ,
-      w        ,
-      h        ,
-      shade        ,
-      opacity
-    )       => {
-      ctx.save()
-      ctx.translate(x, y)
-      ctx.scale(w, h)
-      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1)
-      g.addColorStop(0, shade)
-      g.addColorStop(1, shade + '00')
-      ctx.globalAlpha = opacity
-      ctx.fillStyle = g
-      ctx.fillRect(-1, -1, 2, 2)
-      ctx.restore()
-    }
-    glow(1188, 263, 118, 82, '#ffd756', value / 34)
-    for (let n = 0; n < 4; n++) {
-      const fraction = Math.max(0, Math.min(1, value / 4 - n))
-      if (!fraction) continue
-      const x = 1359 + 59 * n
-      const height = Math.round(19 * fraction)
-      ctx.fillStyle = '#ff8c00'
-      ctx.fillRect(x - 9, 609 - height, 18, height)
-      ctx.fillStyle = '#ffdb4a'
-      ctx.fillRect(x - 7, 610 - height, 14, Math.max(1, height - 1))
-      glow(x, 599, 44, 46, '#ff9e11', 0.9 * fraction)
-      glow(x, 601, 23, 27, '#fff490', fraction)
-      glow(x, 567, 27, 17, '#ff4812', 0.5 * fraction)
-      glow(x, 734, 22, 57, '#ff921e', 0.52 * fraction)
-      ctx.fillStyle = '#ffffc7'
-      ctx.fillRect(x - 3, 609 - Math.min(height, 10), 6, Math.min(height, 7))
-    }
-  }
-  function syncMotion()       {
-    motion.setAttribute('aria-pressed', String(wanted))
-    one('span', motion).textContent = wanted
-      ? localized('Пауза', 'Pause')
-      : localized('Запустить мельницу', 'Start the mill')
-  }
-  function pause()       {
-    wanted = false
-    film.pause()
-    syncMotion()
-  }
-  function failed()       {
-    pause()
-    film.classList.remove('visible')
-    one('#film-note').hidden = false
-  }
-  motion.addEventListener('click', async () => {
-    if (wanted) {
-      pause()
-      return
-    }
-    wanted = true
-    one('#film-note').hidden = true
-    syncMotion()
-    film.muted = true
-    if (!film.hasAttribute('src') || film.error) film.src = film.dataset.film ?? ''
-    try {
-      await film.play()
-    } catch {
-      if (wanted) failed()
-    }
-  })
-  film.addEventListener('playing', () => {
-    if (!wanted || document.hidden) {
-      pause()
-      return
-    }
-    film.classList.add('visible')
-  })
-  film.addEventListener('pause', () => {
-    if (film.paused) {
-      wanted = false
-      syncMotion()
-    }
-  })
-  film.addEventListener('error', failed)
-  reduced.addEventListener('change', () => {
-    if (reduced.matches) pause()
-  })
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) pause()
-  })
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => {
-      if (!entries[0].isIntersecting && wanted) pause()
-    }).observe(one('.mill'))
-  }
-  level.addEventListener('input', showMemory)
-  function language(value        )       {
-    lang = value
-    root.classList.add('interactive')
-    root.lang = lang
-    document.title = localized(
-      'Искра — лаунчер для Minecraft Java Edition на Windows',
-      'Iskra Launcher for Minecraft Java Edition on Windows'
-    )
-    one                 ('meta[name="description"]').content = localized(
-      'Искра — независимый лаунчер для Minecraft Java Edition на Windows. Сборки, моды, серверы и резервные копии. Вход по нику или через Microsoft. Закрытая бета.',
-      'An independent Windows launcher for Minecraft Java Edition. Manage instances, mods, servers and world backups. Sign in with a nickname or Microsoft. Closed beta.'
-    )
-    strings.forEach((entry) => {
-      entry.el.textContent = entry[lang]
-    })
-    labels.forEach((entry) => entry.el.setAttribute(entry.attr, entry[lang]))
-    all('.languages button').forEach((el) =>
-      el.setAttribute('aria-pressed', String(el.lang === lang))
-    )
-    showScene(scene)
-    showTab(selected)
-    showMemory()
-    syncMotion()
-  }
-  all('.languages button').forEach((button) =>
-    button.addEventListener('click', () => {
-      language(button.lang === 'en' ? 'en' : 'ru')
-      if (/^https?:$/.test(location.protocol)) {
-        const url = new URL(location.href)
-        url.searchParams.set('lang', lang)
-        history.replaceState(null, '', url)
-      }
-    })
-  )
-  const params = new URLSearchParams(location.search)
-  const requested = params.get('lang')
-  language(
-    requested === 'en' || (requested !== 'ru' && !navigator.language.toLowerCase().startsWith('ru'))
-      ? 'en'
-      : 'ru'
-  )
-  const navigate = ()       => {
-    const anchor = document.getElementById(location.hash.slice(1))
-    if (anchor instanceof HTMLDetailsElement) anchor.open = true
-    if (anchor && tabs.includes(anchor)) {
-      showTab(tabs.indexOf(anchor))
-      anchor.focus({ preventScroll: true })
-    }
-  }
-  window.addEventListener('hashchange', navigate)
-  all('a[href^="#"]').forEach((a) =>
-    a.addEventListener('click', () => {
-      const target = document.getElementById((a.getAttribute('href') || '').slice(1))
-      if (target instanceof HTMLDetailsElement) target.open = true
-    })
-  )
-  navigate()
-})()
-</script>
+  <script>"use strict";(()=>{function re(){let E=document.querySelector(".hero"),a=document.querySelector("#drift"),d=document.querySelector("#sky-motion"),X=matchMedia("(prefers-reduced-motion: reduce)"),P=a.getContext("2d");if(!P)return d.hidden=!0,()=>{};let c=P,w=navigator.connection,L=X.matches||!!w?.saveData,I=!1,v=-1,O=0,k=0,K=0,F=0,W=0,N=0,q=i=>i-Math.floor(i),f=Array.from({length:197},(i,e)=>q(Math.sin(e*433.98+22)*8048.26));function g(i,e,n,r,h,M){c.globalAlpha=Math.min(1,Math.max(0,M)),c.fillStyle=h,c.fillRect(Math.round(i),Math.round(e),n,r)}function p(i,e,n,r){g(i,e,2,2,r,n),g(i-2,e,6,1,r,n*.55),g(i,e-2,1,6,r,n*.55)}function u(i,e,n,r,h){let M=c.createRadialGradient(i,e,0,i,e,n);M.addColorStop(0,h),M.addColorStop(1,h+"00"),c.fillStyle=M,c.globalAlpha=r,c.fillRect(i-n,e-n,2*n,2*n)}function b(i){for(let e=0;e<63;e++){let n=q(i*(1.15+.43*f[e])+f[e+21]),r=247+89*(.22*n+.78*n*n),h=722+f[e+66]*27+4*Math.exp(-.13*(r-247))+Math.sin(e+6*n),M=Math.min(1,n*7,(1-n)*3.2);g(h,r,e%4?1:2,1+Math.floor(n*8),e%5?"#baf6ff":"#137beb",.66*M)}for(let e=0;e<27;e++){let n=q(i*1.37+f[e+45]);g(733+(f[e]-.5)*(26+38*n),323+f[e+76]*8-46*n*(1-n),2,2,"#f1fcff",.83*Math.sin(n*Math.PI))}for(let e=0;e<7;e++){let n=q(i*.77+f[e]);g(761-28*n,235+10*n+2*f[e+2],4+Math.round(4*n),1,"#edfbfc",.65*Math.sin(n*Math.PI))}}function m(i){b(i);for(let e=0;e<24;e++){let n=q(f[e]+i*(.076+.072*f[e+31])),r=907+177*f[e+84]-138*n+15*Math.sin(e+i*1.16)+N*13,h=42+206*n+Math.sin(2*e+n*9)*6,M=Math.min(1,n*6,(1-n)*5),S=Math.cos(3*i+e);g(r,h,2+Math.round(S),2,e%3===0?"#ff7fb2":"#ffe6ed",M*.95),g(r+2,h+Math.sign(S),2,1,"#fd609a",M*.81)}for(let e=0;e<5;e++){let n=q(i/32+.24),r=712-n*350+e*12,h=56+e*3+4*Math.sin(i*.61+e*.72),M=Math.round(Math.sin(i*6+e)*1.12),S=Math.min(1,8*n,8*(1-n))*.78;g(r-1,h,3,1,"#271f44",S);for(let D of[-1,1])g(r+D*2-1,h+M,2,1,"#271f44",S)}u(858,93,22,.29+.07*Math.sin(2.3*i),"#ffd576")}function A(i){for(let e=0;e<43;e++){let n=q(f[e]+i*(.119+.05*f[e+10])),r=i*.9+e*2.4+3*n,h=648+Math.cos(r)*72*n-12*n,M=209+Math.sin(r)*85*n,S=Math.sin(n*Math.PI);g(h,M,e%4?1:2,2,e%3?"#cbfaff":"#ffc3fa",S*.94)}u(646,210,95,.4+.1*Math.sin(i*1.76),"#5ffffb");for(let e=0;e<32;e++){let n=q(i*(.09+f[e+50]*.08)+f[e]),r=Math.sin(n*Math.PI);p(350+f[e+90]*373+N*7+Math.sin(e+i)*6,367-110*n-f[e+12]*70,r*.94,e%3?"#ffce77":"#67ffed")}}function C(i){for(let e=0;e<32;e++){let n=278+535*f[e+34]+19*Math.sin(e+i*.53)+N*8,r=310+138*f[e+70]+13*Math.cos(e+.77*i),h=Math.max(0,Math.sin(i*1.33+e*3.03));u(n,r,8,.42*h,"#ffdd4c"),g(n,r,2,2,"#fff8a6",h)}for(let e=0;e<16;e++){let n=q(i*.24+f[e]);g(347+f[e+132]*20+5*Math.sin(e+i*2),404+34*n,3+e%6,1,"#ffcb77",Math.sin(n*Math.PI)*.75)}u(642,297,18,.4+.15*Math.sin(3*i),"#ffb72d")}function R(){c.clearRect(0,0,a.width,a.height),v===0?m(k):v===1?A(k):C(k),c.globalAlpha=1}function x(i){if(O=requestAnimationFrame(x),i<F-.5)return;let e=Math.min(.1,(i-K)/1e3);F+=(1+Math.max(0,Math.floor((i+.5-F)/(1e3/30))))*(1e3/30),K=i,N+=(W-N)*(1-Math.exp(-e*4)),k+=e,R()}function T(){cancelAnimationFrame(O);let i=document.documentElement.lang==="en";d.ariaPressed=String(!L);let e=L?i?"Animate wallpaper":"\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435 \u0444\u043E\u043D\u0430":i?"Pause wallpaper":"\u041E\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435 \u0444\u043E\u043D\u0430";d.title=e,d.setAttribute("aria-label",e),I&&!L&&!document.hidden&&(K=performance.now(),F=K+1e3/30,O=requestAnimationFrame(x))}return"IntersectionObserver"in window?new IntersectionObserver(i=>{I=i[0].isIntersecting,T()}).observe(a):I=!0,E.addEventListener("pointermove",i=>{L||i.pointerType==="touch"||(W=2*i.clientX/Math.max(innerWidth,1)-1)},{passive:!0}),E.addEventListener("pointerleave",()=>{W=0}),d.addEventListener("click",()=>{L=!L,T()}),X.addEventListener("change",()=>{X.matches&&(L=!0),T()}),document.addEventListener("visibilitychange",T),i=>{if(i!==v){v=i;let[e,n]=[[1086,362],[793,496],[864,486]][v];a.width=e,a.height=n,a.className=["islands","portal","valley"][v],R()}T()}}function ae(E){let a=Array.from(document.querySelectorAll(".screens figure")),d=document.querySelector("#theater"),X=d.querySelector("h3"),P=d.querySelector(".projection"),c=d.querySelector("video"),w=document.querySelector("#scene-view"),L=document.querySelector("#photo-view"),I=document.querySelector(".showcase"),v=d.querySelector("#film-switch"),O=d.querySelector("#film-large"),k=d.querySelector("#film-time"),K=d.querySelector("output"),F=d.querySelector(".transfer"),W=d.querySelector(".playback-note"),N=d.querySelector("#next-moment"),q=d.querySelector("#lamp-link"),f=matchMedia("(prefers-reduced-motion: reduce)"),g=[["\u041E\u0441\u0442\u0440\u043E\u0432\u0430 \u043D\u0430 \u0437\u0430\u043A\u0430\u0442\u0435","Islands at sunset"],["\u041C\u0438\u0440\u044B \u043F\u043E\u0434 \u0441\u0442\u0435\u043A\u043B\u043E\u043C","Worlds under glass"],["\u0417\u0438\u043C\u043D\u0438\u0439 \u0432\u043E\u043A\u0437\u0430\u043B","Winter station"],["\u041C\u0435\u0434\u043D\u0430\u044F \u043C\u0430\u0441\u0442\u0435\u0440\u0441\u043A\u0430\u044F","Copper workshop"],["\u041A\u0430\u0440\u0430\u0432\u0430\u043D \u043D\u0430 \u043F\u0435\u0440\u0435\u0432\u0430\u043B\u0435","Mountain caravan"],["\u0417\u0430\u0447\u0430\u0440\u043E\u0432\u0430\u043D\u043D\u0430\u044F \u043A\u0443\u0437\u043D\u0438\u0446\u0430","Enchanted forge"],["\u0421\u0430\u0434 \u043D\u0430\u0434 \u043E\u0431\u043B\u0430\u043A\u0430\u043C\u0438","Garden above the clouds"],["\u041C\u0435\u043B\u044C\u043D\u0438\u0446\u0430 \u043D\u0430 \u0440\u0435\u0434\u0441\u0442\u043E\u0443\u043D\u0435","Redstone watermill"]],p=[16,28,26,12,20,60,14,20],u=-1,b=!1,m=!1,A=!1,C=0,R=()=>document.documentElement.lang==="en",x=(l,y)=>R()?y:l,T=(l,y)=>{l.title=y,l.setAttribute("aria-label",y)},i=l=>Math.floor(l/60)+":"+String(Math.floor(l%60)).padStart(2,"0"),e=()=>{let l=Number.isFinite(c.currentTime)?c.currentTime:0;k.value=String(l);let y=i(l)+" / "+i(p[u]||0);K.value=y,k.setAttribute("aria-valuetext",y)};function n(){if(L.ariaPressed=String(!b),w.ariaPressed=String(b),d.hidden=!b,I.toggleAttribute("data-playing-scene",b),!b||u<0)return;let l=g[u][R()?1:0];X.textContent=l,c.setAttribute("aria-label",l),v.ariaPressed=String(m),T(v,m?x("\u041F\u0430\u0443\u0437\u0430","Pause"):x("\u0421\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u043F\u0435\u0439\u0437\u0430\u0436","Play scene")),T(O,document.fullscreenElement===d||d.classList.contains("wide-view")?x("\u0412\u044B\u0439\u0442\u0438 \u0438\u0437 \u043F\u043E\u043B\u043D\u043E\u044D\u043A\u0440\u0430\u043D\u043D\u043E\u0433\u043E \u0440\u0435\u0436\u0438\u043C\u0430","Exit full screen"):x("\u041D\u0430 \u0432\u0435\u0441\u044C \u044D\u043A\u0440\u0430\u043D","Full screen"));let y=Number(a[u].dataset.mb);F.textContent=y.toLocaleString(R()?"en-US":"ru-RU")+x(" \u041C\u0411 \xB7 \u0431\u0435\u0437 \u0437\u0432\u0443\u043A\u0430"," MB \xB7 silent"),N.hidden=u!==1&&u!==5,N.textContent=u===1?x("\u0421\u043C\u0435\u043D\u0438\u0442\u044C \u0431\u0438\u043E\u043C","Next biome"):x("\u0421\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 \u043F\u0440\u0435\u0434\u043C\u0435\u0442","Next item"),q.hidden=u!==7,W.hidden=!A,W.textContent=A?x("\u0412\u0438\u0434\u0435\u043E \u043D\u0435 \u043E\u0442\u043A\u0440\u044B\u043B\u043E\u0441\u044C. \u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 \u043F\u043E\u043F\u044B\u0442\u043A\u0443 \u0438\u043B\u0438 \u043E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \u0441\u043D\u0438\u043C\u043E\u043A.","Unable to play. Try again or view the screenshot."):"",N.disabled=k.disabled=!c.readyState||A,P.dataset.state=m?c.readyState<2?"loading":"playing":"paused",e()}function r(){C++,m=!1,c.pause(),n()}function h(){r(),c.hasAttribute("src")&&(c.removeAttribute("src"),c.load())}function M(l){return a[l].dataset.track||document.querySelector(".pond video").dataset.film}async function S(){if(!b||document.hidden)return;let l=++C;E(),(!c.hasAttribute("src")||A)&&(c.muted=!0,c.src=M(u)),A=!1,m=!0,n();try{await c.play()}catch{if(l!==C)return;m=!1,A=!0,n()}}let D=(l,y)=>{if(!b){n();return}let z=u!==l;if(z){h(),A=!1,u=l;let V=document.querySelector(".mill-frame img");c.poster=a[l].dataset.still||V.dataset.src||V.src,k.max=String(p[l])}n(),y&&z&&!f.matches&&S()},Y=(l,y,z=!1)=>{l||(document.fullscreenElement===d&&document.exitFullscreen(),d.classList.remove("wide-view"),h(),c.removeAttribute("poster"),u=-1);let V=l&&b&&u===y;b=l,D(y,z),V&&z&&!f.matches&&!m&&S()};return v.addEventListener("click",()=>m?r():void S()),c.addEventListener("click",()=>v.click()),c.addEventListener("loadedmetadata",n),c.addEventListener("playing",()=>{if(!m||!b||document.hidden){r();return}n()}),c.addEventListener("pause",()=>{c.paused&&m&&(m=!1,n())}),c.addEventListener("timeupdate",e),c.addEventListener("error",()=>{!b||!c.hasAttribute("src")||(A=!0,r())}),k.addEventListener("input",()=>{c.readyState>0&&(c.currentTime=k.valueAsNumber,e())}),N.addEventListener("click",()=>{let l=u===1?4:12,y=u===1?.65:7.92;c.currentTime=((Math.floor(c.currentTime/l)+1)*l+y)%p[u],e()}),O.addEventListener("click",async()=>{if(document.fullscreenElement===d){await document.exitFullscreen();return}if(d.classList.contains("wide-view")){d.classList.remove("wide-view"),n();return}if(d.requestFullscreen)try{await d.requestFullscreen();return}catch{}let l=c;if(l.webkitEnterFullscreen&&c.readyState>0)try{l.webkitEnterFullscreen();return}catch{}d.classList.toggle("wide-view"),n()}),document.addEventListener("fullscreenchange",n),document.addEventListener("keydown",l=>{l.key==="Escape"&&d.classList.contains("wide-view")&&(d.classList.remove("wide-view"),n())}),document.addEventListener("visibilitychange",()=>{document.hidden&&m&&r()}),f.addEventListener("change",()=>{f.matches&&r()}),"IntersectionObserver"in window&&new IntersectionObserver(l=>{!l[0].isIntersecting&&m&&!d.hidden&&r()}).observe(d),{mode:Y,select:D,stop:r,isActive:()=>b}}(()=>{let E=t=>Array.from(document.querySelectorAll(t)),a=(t,o=document)=>{let s=o.querySelector(t);if(!s)throw Error("Missing site element "+t);return s},d=document.documentElement,X=re(),P=ae(()=>{m&&G()}),c=E(".scenery img"),w=E('[role="tab"]'),L=a("dialog"),I=a("img",L),v=a(".pond video"),O=a("#motion"),k=a("#memory"),K=a(".pond canvas"),F=matchMedia("(max-width:945px)"),W=matchMedia("(prefers-reduced-motion: reduce)"),N={ru:["\u041E\u0441\u0442\u0440\u043E\u0432\u0430","\u041F\u043E\u0440\u0442\u0430\u043B","\u0414\u043E\u043B\u0438\u043D\u0430"],en:["Islands","Portal","Valley"]},q=E("[data-en]").map(t=>({el:t,ru:t.textContent,en:t.dataset.en??""})),f=E("[data-label],[data-alt]").map(t=>{let o=t.dataset.alt?"alt":"aria-label";return{el:t,attr:o,ru:t.getAttribute(o)??"",en:t.dataset.alt||t.dataset.label||""}}),g=0,p=1,u="ru",b=!1,m=!1,A,C=(t,o)=>u==="ru"?t:o,R=t=>{!t.hasAttribute("src")&&t.dataset.src&&(t.decoding="async",t.src=t.dataset.src)};function x(t){g=(t+c.length)%c.length,c.forEach((o,s)=>{o.hidden=s!==g}),X(g),a("#scene-name").textContent=N[u][g]}function T(){if(!/^https?:$/.test(location.protocol))return;let t=new URL(location.href);t.hash=P.isActive()?w[p].id.replace(/^tab-/,"scene-"):w[p].id,history.replaceState(null,"",t)}let i=()=>a(".screens figure:not([hidden]) img"),e=(t,o=!1)=>{p=(t+w.length)%w.length,w.forEach((s,H)=>{s.setAttribute("aria-selected",String(H===p)),s.tabIndex=H===p?0:-1,a("#"+s.getAttribute("aria-controls")).hidden=H!==p}),b&&!P.isActive()&&R(i()),P.select(p,o),a("#screen-number").textContent=String(p+1)+" / "+w.length,a("#screen-change").textContent=w[p].textContent},n=()=>{a('[role="tablist"]').setAttribute("aria-orientation",F.matches?"horizontal":"vertical")},r=a(".viewer-scroll"),h=a("#magnify"),M=E("[data-photo]"),S=!1;function D(t,o=.5,s=.5){h.setAttribute("aria-pressed",String(t)),r.classList.toggle("actual",t),t?(r.scrollLeft=I.clientWidth*o-r.clientWidth/2,r.scrollTop=I.clientHeight*s-r.clientHeight/2):(r.scrollLeft=0,r.scrollTop=0)}function Y(t){R(t),I.src=t.src,I.alt=t.alt,a("#preview-title").textContent=S?w[p].textContent:t.id==="sound-photo"?C("\u0417\u0432\u0443\u043A \u0438 \u043C\u0443\u0437\u044B\u043A\u0430","Sound mixer"):C("\u0412\u0445\u043E\u0434","Sign-in"),D(!1)}function l(){L.open&&(h.hidden=r.clientWidth>=1220&&r.clientHeight>=770,h.hidden&&D(!1))}window.addEventListener("resize",l);function y(t){e(p+t),T(),Y(i())}function z(t,o){A=o,S=!!o.closest(".screens")&&!o.classList.contains("sound-shot"),M.forEach(s=>{s.hidden=!S}),Y(t),P.stop(),L.showModal(),l(),m&&G()}L.addEventListener("close",()=>{I.removeAttribute("src"),S&&(A=a(".screens figure:not([hidden]) .zoom")),A?.focus({preventScroll:!0}),A=void 0}),a("#dismiss").addEventListener("click",()=>L.close()),L.addEventListener("click",t=>{t.target===L&&L.close()}),h.addEventListener("click",()=>{D(!r.classList.contains("actual")),r.classList.contains("actual")&&r.focus({preventScroll:!0})}),I.addEventListener("click",t=>{if(h.hidden)return;let o=I.getBoundingClientRect();D(!r.classList.contains("actual"),(t.clientX-o.x)/o.width,(t.clientY-o.y)/o.height)}),M.forEach(t=>t.addEventListener("click",()=>y(Number(t.dataset.photo)))),L.addEventListener("keydown",t=>{!S||r.classList.contains("actual")||t.altKey||t.ctrlKey||t.metaKey||t.key!=="ArrowLeft"&&t.key!=="ArrowRight"||(t.preventDefault(),y(t.key==="ArrowLeft"?-1:1))}),E(".zoom").forEach(t=>t.addEventListener("click",()=>z(a("img",t),t))),E(".sound-shot").forEach(t=>t.addEventListener("click",()=>z(a("#sound-photo"),t))),E("[data-step]").forEach(t=>t.addEventListener("click",()=>x(g+Number(t.dataset.step)))),E("[data-tour]").forEach(t=>t.addEventListener("click",()=>{b=!0,e(p+Number(t.dataset.tour),!0),T()})),F.addEventListener("change",n),n(),w.forEach((t,o)=>{t.addEventListener("click",()=>{b=!0,e(o,!0),T()}),t.addEventListener("keydown",s=>{let B={Home:0,End:w.length-1,ArrowLeft:o-1,ArrowRight:o+1,ArrowDown:o+(F.matches?4:1),ArrowUp:o-(F.matches?4:1)}[s.key];B===void 0||s.ctrlKey||s.altKey||s.metaKey||(s.preventDefault(),b=!0,e(B),T(),w[p].focus())})});function V(t,o){if(!("IntersectionObserver"in window)){o();return}let s=new IntersectionObserver(H=>{H.some(B=>B.isIntersecting&&B.intersectionRatio>=.04)&&(s.disconnect(),o())},{threshold:.04});s.observe(a(t))}V(".showcase",()=>{b=!0,P.isActive()||R(i())}),V(".login-view",()=>R(a(".login-view img"))),V(".pond",()=>R(a(".pond img")));function Q(){let t=k.valueAsNumber,o=t.toLocaleString(u==="ru"?"ru-RU":"en-US")+C(" \u0413\u0411"," GB");a("#memory-output").value=o,k.setAttribute("aria-valuetext",o);let s=K.getContext("2d");if(!s)return;s.clearRect(0,0,K.width,K.height);let H=(B,J,U,$,oe,se)=>{s.save(),s.translate(B,J),s.scale(U,$);let _=s.createRadialGradient(0,0,0,0,0,1);_.addColorStop(0,oe),_.addColorStop(1,oe+"00"),s.globalAlpha=se,s.fillStyle=_,s.fillRect(-1,-1,2,2),s.restore()};H(1188,263,118,82,"#ffd756",t/34);for(let B=0;B<4;B++){let J=Math.max(0,Math.min(1,t/4-B));if(!J)continue;let U=1359+59*B,$=Math.round(19*J);s.fillStyle="#ff8c00",s.fillRect(U-9,609-$,18,$),s.fillStyle="#ffdb4a",s.fillRect(U-7,610-$,14,Math.max(1,$-1)),H(U,599,44,46,"#ff9e11",.9*J),H(U,601,23,27,"#fff490",J),H(U,567,27,17,"#ff4812",.5*J),H(U,734,22,57,"#ff921e",.52*J),s.fillStyle="#ffffc7",s.fillRect(U-3,609-Math.min($,10),6,Math.min($,7))}}function Z(){O.setAttribute("aria-pressed",String(m)),a("span",O).textContent=m?C("\u041F\u0430\u0443\u0437\u0430","Pause"):C("\u0417\u0430\u043F\u0443\u0441\u0442\u0438\u0442\u044C \u043C\u0435\u043B\u044C\u043D\u0438\u0446\u0443","Start the mill")}function G(){m=!1,v.pause(),Z()}function ee(){G(),v.classList.remove("visible"),a("#film-note").hidden=!1}O.addEventListener("click",async()=>{if(m){G();return}P.stop(),m=!0,a("#film-note").hidden=!0,Z(),v.muted=!0,(!v.hasAttribute("src")||v.error)&&(v.src=v.dataset.film??"");try{await v.play()}catch{m&&ee()}}),v.addEventListener("playing",()=>{if(!m||document.hidden){G();return}v.classList.add("visible")}),v.addEventListener("pause",()=>{v.paused&&(m=!1,Z())}),v.addEventListener("error",ee),W.addEventListener("change",()=>{W.matches&&G()}),document.addEventListener("visibilitychange",()=>{document.hidden&&G()}),"IntersectionObserver"in window&&new IntersectionObserver(t=>{!t[0].isIntersecting&&m&&G()}).observe(a(".mill")),k.addEventListener("input",Q);function te(t){u=t,d.classList.add("interactive"),d.lang=u,document.title=C("\u0418\u0441\u043A\u0440\u0430 \u2014 \u043B\u0430\u0443\u043D\u0447\u0435\u0440 \u0434\u043B\u044F Minecraft Java Edition \u043D\u0430 Windows","Iskra Launcher for Minecraft Java Edition on Windows"),a('meta[name="description"]').content=C("\u0418\u0441\u043A\u0440\u0430 \u2014 \u043D\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043C\u044B\u0439 \u043B\u0430\u0443\u043D\u0447\u0435\u0440 \u0434\u043B\u044F Minecraft Java Edition \u043D\u0430 Windows. \u0421\u0431\u043E\u0440\u043A\u0438, \u043C\u043E\u0434\u044B, \u0441\u0435\u0440\u0432\u0435\u0440\u044B \u0438 \u0440\u0435\u0437\u0435\u0440\u0432\u043D\u044B\u0435 \u043A\u043E\u043F\u0438\u0438. \u0412\u0445\u043E\u0434 \u043F\u043E \u043D\u0438\u043A\u0443 \u0438\u043B\u0438 \u0447\u0435\u0440\u0435\u0437 Microsoft. \u0417\u0430\u043A\u0440\u044B\u0442\u0430\u044F \u0431\u0435\u0442\u0430.","An independent Windows launcher for Minecraft Java Edition. Manage instances, mods, servers and world backups. Sign in with a nickname or Microsoft. Closed beta."),q.forEach(o=>{o.el.textContent=o[u]}),f.forEach(o=>o.el.setAttribute(o.attr,o[u])),E(".languages button").forEach(o=>o.setAttribute("aria-pressed",String(o.lang===u))),x(g),e(p),Q(),Z()}E(".languages button").forEach(t=>t.addEventListener("click",()=>{if(te(t.lang==="en"?"en":"ru"),/^https?:$/.test(location.protocol)){let o=new URL(location.href);o.searchParams.set("lang",u),history.replaceState(null,"",o)}}));let ne=new URLSearchParams(location.search).get("lang");te(ne==="en"||ne!=="ru"&&!navigator.language.toLowerCase().startsWith("ru")?"en":"ru");let j=(t,o)=>{P.mode(t,p,o),t||R(i())};a("#photo-view").addEventListener("click",()=>{j(!1,!1),T()}),a("#scene-view").addEventListener("click",()=>{j(!0,!0),T()}),E("[data-panorama]").forEach(t=>t.addEventListener("click",o=>{o.ctrlKey||o.metaKey||o.shiftKey||o.altKey||(o.preventDefault(),a("#panoramas").scrollIntoView({block:"start",behavior:"instant"}),j(!0,!0),T(),a("#scene-view").focus({preventScroll:!0}))})),E('a[href="#overview"]').forEach(t=>t.addEventListener("click",()=>j(!1,!1)));let ie=()=>{location.hash==="#panoramas"&&j(!0,!1);let t=location.hash.match(/^#scene-([a-z]+)$/)?.[1],o=w.findIndex(H=>H.id==="tab-"+t);o>=0&&(e(o),j(!0,!1),a("#panoramas").scrollIntoView({behavior:"instant"}));let s=document.getElementById(location.hash.slice(1));s instanceof HTMLDetailsElement&&(s.open=!0),s&&w.includes(s)&&(j(!1,!1),e(w.indexOf(s)),s.focus({preventScroll:!0}))};window.addEventListener("hashchange",ie),E('a[href^="#"]').forEach(t=>t.addEventListener("click",()=>{let o=document.getElementById((t.getAttribute("href")||"").slice(1));o instanceof HTMLDetailsElement&&(o.open=!0)})),ie()})();})();</script>
 </body>
 </html>
